@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINVA — Product design. AI-augmented.</title>
+<meta name="description" content="A solo product design practice working across B2B SaaS and fintech. Based in Bilbao, working remote. Human craft, AI-accelerated.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --linva-black: #000000;
+    --linva-ink: #0A0A0A;
+    --linva-surface-1: #141414;
+    --linva-surface-2: #1F1F1F;
+    --linva-line: #2A2A2A;
+    --linva-mute: #5C5C5C;
+    --linva-text-2: #B8B8B8;
+    --linva-text: #FFFFFF;
+    --linva-accent: #FF4F1A;
+
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; background: var(--linva-ink); }
+
+  body {
+    background: var(--linva-ink);
+    color: var(--linva-text);
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--linva-accent); color: var(--linva-ink); }
+
+  /* Focus rings — brand-system accent on every focusable element */
+  :focus-visible {
+    outline: 2px solid var(--linva-accent);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  /* ============== NAV ============== */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(10, 10, 10, 0.7);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--linva-text);
+  }
+
+  .nav-brand svg { width: 56px; height: auto; }
+
+  .nav-brand-name {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.4em;
+    text-indent: 0.4em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .nav-link {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-text-2);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+
+  .nav-link:hover { color: var(--linva-text); }
+
+  /* ============== HERO ============== */
+  .hero {
+    min-height: 100vh;
+    padding: 160px 64px 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-text-2);
+    margin-bottom: 64px;
+  }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 11vw, 152px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    margin-bottom: 64px;
+  }
+
+  .hero-headline .line { display: block; }
+
+  .hero-headline .accent {
+    color: var(--linva-accent);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    max-width: 680px;
+    color: var(--linva-text-2);
+  }
+
+  .hero-meta {
+    position: absolute;
+    bottom: 64px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-mute);
+  }
+
+  .hero-meta .scroll-cue {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--linva-text-2);
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 32px;
+    background: var(--linva-text-2);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.4); opacity: 0.5; }
+  }
+
+  /* ============== PILLARS ============== */
+  .pillars {
+    border-top: 1px solid var(--linva-line);
+    border-bottom: 1px solid var(--linva-line);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pillar {
+    padding: 80px 48px;
+    border-right: 1px solid var(--linva-line);
+    position: relative;
+  }
+
+  .pillar:last-child { border-right: none; }
+
+  .pillar-num {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--linva-mute);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .pillar-name {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(28px, 3.5vw, 44px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* ============== SECTION HEADER ============== */
+  .section {
+    padding: 160px 64px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 64px;
+    align-items: baseline;
+    margin-bottom: 96px;
+  }
+
+  .section-num {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--linva-text-2);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* ============== WORK ============== */
+  .work-intro {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    max-width: 720px;
+    color: var(--linva-text-2);
+    margin-bottom: 128px;
+  }
+
+  .work-intro em {
+    font-style: normal;
+    color: var(--linva-text);
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0;
+    margin-bottom: 128px;
+    border: 1px solid var(--linva-line);
+    background: var(--linva-surface-1);
+    transition: border-color 200ms ease;
+  }
+
+  .case:hover { border-color: var(--linva-mute); }
+
+  .case-visual {
+    background: var(--linva-ink);
+    border-right: 1px solid var(--linva-line);
+    aspect-ratio: 4 / 3;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .case-watermark {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(180px, 28vw, 360px);
+    line-height: 1;
+    color: var(--linva-surface-2);
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  /* Case 01 — Jumse — abstract card stack */
+  .case-01-art {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .case-01-art .card {
+    position: absolute;
+    width: 56%;
+    aspect-ratio: 1.586 / 1;
+    border: 1px solid var(--linva-line);
+    background: var(--linva-surface-1);
+    border-radius: 8px;
+  }
+  .case-01-art .card-1 { transform: translate(-12%, -18%) rotate(-6deg); }
+  .case-01-art .card-2 { transform: translate(0%, -4%) rotate(-1deg); border-color: var(--linva-mute); background: var(--linva-surface-2); }
+  .case-01-art .card-3 { transform: translate(12%, 10%) rotate(4deg); border-color: var(--linva-text-2); background: var(--linva-surface-1); }
+
+  /* Case 02 — placeholder — abstract grid composition */
+  .case-02-art {
+    position: absolute;
+    inset: 0;
+    padding: 15%;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .case-02-art .col {
+    background: var(--linva-surface-2);
+    height: 100%;
+    transform-origin: bottom;
+  }
+  .case-02-art .col:nth-child(1) { height: 60%; align-self: end; }
+  .case-02-art .col:nth-child(2) { height: 85%; align-self: end; }
+  .case-02-art .col:nth-child(3) { height: 45%; align-self: end; }
+  .case-02-art .col:nth-child(4) { height: 95%; align-self: end; background: var(--linva-text-2); }
+  .case-02-art .col:nth-child(5) { height: 70%; align-self: end; }
+  .case-02-art .col:nth-child(6) { height: 30%; align-self: end; }
+
+  .case-meta {
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .case-tag {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-text-2);
+  }
+
+  .case-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(32px, 3.5vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .case-sub {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--linva-text-2);
+    max-width: 380px;
+  }
+
+  .case-specs {
+    margin-top: auto;
+    padding-top: 32px;
+    border-top: 1px solid var(--linva-line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .case-spec dt {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-mute);
+    margin-bottom: 6px;
+  }
+
+  .case-spec dd {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--linva-text);
+  }
+
+  .case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--linva-text);
+    text-decoration: none;
+    padding-top: 8px;
+    transition: color 120ms ease, transform 200ms ease;
+    align-self: flex-start;
+  }
+
+  .case-link:hover {
+    color: var(--linva-accent);
+  }
+
+  .case-link .arrow { transition: transform 200ms ease; }
+  .case-link:hover .arrow { transform: translateX(4px); }
+
+  /* ============== APPROACH ============== */
+  .approach {
+    background: var(--linva-ink);
+    border-top: 1px solid var(--linva-line);
+    border-bottom: 1px solid var(--linva-line);
+  }
+
+  .approach-statement {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 1100px;
+    margin-bottom: 96px;
+  }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--linva-line);
+    border: 1px solid var(--linva-line);
+  }
+
+  .approach-cell {
+    background: var(--linva-ink);
+    padding: 48px 40px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .approach-cell-num {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--linva-text-2);
+  }
+
+  .approach-cell-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+
+  .approach-cell-body {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--linva-text-2);
+    margin-top: auto;
+  }
+
+  /* ============== CONTACT ============== */
+  .contact-statement {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 96px;
+    max-width: 1100px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--linva-line);
+    border: 1px solid var(--linva-line);
+  }
+
+  .contact-cell {
+    background: var(--linva-ink);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-label {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-text-2);
+  }
+
+  .contact-value {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--linva-text);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+
+  a.contact-value:hover { color: var(--linva-accent); }
+
+  /* ============== FOOTER ============== */
+  .footer {
+    border-top: 1px solid var(--linva-line);
+    padding: 48px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--linva-mute);
+  }
+
+  .footer-links { display: flex; gap: 32px; }
+
+  .footer-link {
+    color: var(--linva-mute);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+
+  .footer-link:hover { color: var(--linva-text); }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 900px) {
+    .nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    .nav-link { font-size: 10px; letter-spacing: 0.2em; }
+    .nav-brand-name { display: none; }
+
+    .hero { padding: 120px 24px 96px; }
+    .hero-meta { left: 24px; right: 24px; bottom: 32px; flex-direction: column; gap: 16px; align-items: flex-start; }
+
+    .pillars { grid-template-columns: 1fr; }
+    .pillar { border-right: none; border-bottom: 1px solid var(--linva-line); padding: 48px 24px; }
+    .pillar:last-child { border-bottom: none; }
+
+    .section { padding: 96px 24px; }
+    .section-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 56px; }
+
+    .case { grid-template-columns: 1fr; }
+    .case-visual { border-right: none; border-bottom: 1px solid var(--linva-line); }
+    .case-meta { padding: 40px 32px; }
+
+    .approach-grid { grid-template-columns: 1fr; }
+    .approach-cell { min-height: auto; padding: 40px 32px; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .footer { flex-direction: column; gap: 16px; padding: 32px 24px; text-align: center; }
+  }
+
+  /* ============== REDUCED MOTION ============== */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <a href="#top" class="nav-brand" aria-label="LINVA — home">
+    <svg viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M30 14 L58 72 L118 72 C148 72 148 20 175 20 C202 20 202 60 218 84"
+            stroke="#FFFFFF" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+    </svg>
+    <span class="nav-brand-name">LINVA</span>
+  </a>
+  <div class="nav-links">
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#approach" class="nav-link">Approach</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero" id="top">
+  <div class="hero-eyebrow">Product Design &nbsp;·&nbsp; AI &nbsp;·&nbsp; Hybrid Approach</div>
+
+  <h1 class="hero-headline">
+    <span class="line">Product design.</span>
+    <span class="line">AI-augmented.</span>
+    <span class="line">Shipped<span class="accent">.</span></span>
+  </h1>
+
+  <p class="hero-sub">
+    A solo design practice working across B2B&nbsp;SaaS and fintech. Human craft directs the system. AI accelerates the execution.
+  </p>
+
+  <div class="hero-meta">
+    <span>Bilbao, Spain &nbsp;·&nbsp; Remote-first</span>
+    <span class="scroll-cue">
+      <span>Scroll</span>
+      <span class="scroll-arrow"></span>
+    </span>
+  </div>
+</header>
+
+<!-- ============== PILLARS ============== -->
+<section class="pillars" aria-label="Brand pillars">
+  <div class="pillar">
+    <span class="pillar-num">01</span>
+    <div class="pillar-name">Connection</div>
+  </div>
+  <div class="pillar">
+    <span class="pillar-num">02</span>
+    <div class="pillar-name">Tension</div>
+  </div>
+  <div class="pillar">
+    <span class="pillar-num">03</span>
+    <div class="pillar-name">Movement</div>
+  </div>
+</section>
+
+<!-- ============== WORK ============== -->
+<section class="section" id="work">
+  <div class="section-head">
+    <span class="section-num">01 / Work</span>
+    <h2 class="section-title">Selected work.</h2>
+  </div>
+
+  <p class="work-intro">
+    Two cases shipped in the last eighteen months. <em>Discovery, system, ship.</em> Measured, iterated, in production.
+  </p>
+
+  <!-- CASE 01 — Jumse (real) -->
+  <article class="case">
+    <div class="case-visual">
+      <div class="case-watermark" aria-hidden="true">01</div>
+      <div class="case-01-art" aria-hidden="true">
+        <div class="card card-1"></div>
+        <div class="card card-2"></div>
+        <div class="card card-3"></div>
+      </div>
+    </div>
+    <div class="case-meta">
+      <span class="case-tag">Case 01 &nbsp;·&nbsp; Fintech</span>
+      <h3 class="case-title">Jumse — a wallet rebuilt around trust.</h3>
+      <p class="case-sub">
+        End-to-end product design for a multi-currency mobile wallet. Discovery, information architecture, design system, ship.
+      </p>
+      <dl class="case-specs">
+        <div class="case-spec"><dt>Role</dt><dd>Product Designer</dd></div>
+        <div class="case-spec"><dt>Year</dt><dd>2024</dd></div>
+        <div class="case-spec"><dt>Platform</dt><dd>iOS · Android</dd></div>
+        <div class="case-spec"><dt>Status</dt><dd>Shipped</dd></div>
+      </dl>
+      <a href="#" class="case-link">
+        <span>View case study</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </article>
+
+  <!-- CASE 02 — Replace with your second real case -->
+  <article class="case">
+    <div class="case-visual">
+      <div class="case-watermark" aria-hidden="true">02</div>
+      <div class="case-02-art" aria-hidden="true">
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+        <div class="col"></div>
+      </div>
+    </div>
+    <div class="case-meta">
+      <span class="case-tag">Case 02 &nbsp;·&nbsp; B2B SaaS</span>
+      <h3 class="case-title">A workspace for compliance teams.</h3>
+      <p class="case-sub">
+        From spreadsheet sprawl to one canvas. Redesigned the core review flow, cut median time-to-decision by 40&nbsp;%.
+      </p>
+      <dl class="case-specs">
+        <div class="case-spec"><dt>Role</dt><dd>Lead Designer</dd></div>
+        <div class="case-spec"><dt>Year</dt><dd>2025</dd></div>
+        <div class="case-spec"><dt>Platform</dt><dd>Web</dd></div>
+        <div class="case-spec"><dt>Status</dt><dd>Shipped</dd></div>
+      </dl>
+      <a href="#" class="case-link">
+        <span>View case study</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </article>
+</section>
+
+<!-- ============== APPROACH ============== -->
+<section class="approach" id="approach">
+  <div class="section" style="padding-top: 160px; padding-bottom: 160px;">
+    <div class="section-head">
+      <span class="section-num">02 / Approach</span>
+      <h2 class="section-title">A hybrid method.</h2>
+    </div>
+
+    <p class="approach-statement">
+      Human craft directs the system. AI accelerates the execution. The judgement stays human — the velocity becomes inhuman.
+    </p>
+
+    <div class="approach-grid">
+      <div class="approach-cell">
+        <span class="approach-cell-num">01</span>
+        <h3 class="approach-cell-title">Discovery, by hand.</h3>
+        <p class="approach-cell-body">Stakeholder interviews, customer calls, competitive teardowns. The shape of the problem is decided before any pixel.</p>
+      </div>
+      <div class="approach-cell">
+        <span class="approach-cell-num">02</span>
+        <h3 class="approach-cell-title">Systems, by structure.</h3>
+        <p class="approach-cell-body">Components, tokens, and patterns ahead of screens. The design system carries the brand — screens just compose it.</p>
+      </div>
+      <div class="approach-cell">
+        <span class="approach-cell-num">03</span>
+        <h3 class="approach-cell-title">Velocity, by AI.</h3>
+        <p class="approach-cell-body">AI handles variants, copy iterations, code scaffolds, and audits. The designer keeps taste and direction. Output multiplied — standards unchanged.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CONTACT ============== -->
+<section class="section" id="contact">
+  <div class="section-head">
+    <span class="section-num">03 / Contact</span>
+    <h2 class="section-title">Work together.</h2>
+  </div>
+
+  <p class="contact-statement">
+    Currently selecting projects for Q3 2026.
+  </p>
+
+  <div class="contact-grid">
+    <div class="contact-cell">
+      <span class="contact-label">Email</span>
+      <a href="mailto:hello@linva.es" class="contact-value">hello@linva.es</a>
+    </div>
+    <div class="contact-cell">
+      <span class="contact-label">Location</span>
+      <span class="contact-value">Bilbao, Spain</span>
+    </div>
+    <div class="contact-cell">
+      <span class="contact-label">Network</span>
+      <a href="#" class="contact-value">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="footer">
+  <span>© LINVA &nbsp;·&nbsp; 2026</span>
+  <div class="footer-links">
+    <a href="mailto:hello@linva.es" class="footer-link">Email</a>
+    <a href="#" class="footer-link">LinkedIn</a>
+    <a href="#top" class="footer-link">Top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
